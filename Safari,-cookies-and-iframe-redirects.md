@@ -8,11 +8,11 @@ Most of this behavior is due to the recent change of default settings in Safari.
 
 Our app uses OAuth2 to sign in via a different app. The sign in process involves several redirects (these aren't the actual domains/paths, but roughly the same steps):
 
-    Request                           Response
-    GET: https://app.com/login        302: https://sso.com/sso/login\
-    GET: https://sso.com/sso/login    200
-    POST: https://sso.com/sso/login   302: https://app.com/sso/callback
-    GET: https://app.com/sso/callback 302: https://app.com/
+    Request                            Response
+    GET:  https://app.com/login        302: https://sso.com/sso/login\
+    GET:  https://sso.com/sso/login    200
+    POST: https://sso.com/sso/login    302: https://app.com/sso/callback
+    GET:  https://app.com/sso/callback 302: https://app.com/
 
 This all works fine in Safari when accessing app.com in a top-level window. However, this all breaks down when running within an iframe.
 
