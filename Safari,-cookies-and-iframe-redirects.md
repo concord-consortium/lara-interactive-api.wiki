@@ -1,5 +1,3 @@
-# Safari, iframes, cookies and redirects
-
 While recently debugging a weird authentication failure in an app that is regularly embedded within an iframe, I discovered some unexpected behavior in Safari with respect to how it handles cookies for the sites within the iframe.
 
 The TL;DR is this: **Cookies will not be sent to the destination site of a 302 redirect** (the destination defined in the HTTP Location header), regardless of whether or not you've previously visited that site (unless the site is within the same main domain as the redirecting site).
