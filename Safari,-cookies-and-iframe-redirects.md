@@ -32,4 +32,6 @@ It turns out that Safari will _not_ send cookies to _sso.com_ in the 2nd request
           </body>
         </html>
 
+    However, you'll have to take care that the request to the other site is essentially the same (Referrer, Origin, etc all present the same info).
+
 1. Also, Safari's definition of _current website_ is a bit loose when it comes to the hostname. foo.app.com is considered the same site as bar.app.com. We were fortunate enough to be able to use this tactic to bring our app into the same "site" as the sso provider, but that's not usually possible when working with a 3rd-party provider.
