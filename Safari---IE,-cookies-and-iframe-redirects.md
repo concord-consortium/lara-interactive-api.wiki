@@ -1,8 +1,10 @@
-While recently debugging a weird authentication failure in an app that is regularly embedded within an iframe, I discovered some unexpected behavior in Safari with respect to how it handles cookies for the sites within the iframe.
+While recently debugging a weird authentication failure in an app that is regularly embedded within an iframe, I discovered some unexpected behavior in Safari and IE with respect to how it handles cookies for the sites within the iframe.
 
 The TL;DR is this: **Cookies will not be sent to the destination site of a 302 redirect** (the destination defined in the HTTP Location header), regardless of whether or not you've previously visited that site (unless the site is within the same main domain as the redirecting site).
 
-Most of this behavior is due to the recent change of default settings in Safari. Under _Privacy_ -> _Cookies and website data_, the setting changed from _Allow from websites I visit_ to _Allow from current website only_.
+In Safari, most of this behavior is due to the recent change of default settings. Under _Privacy_ -> _Cookies and website data_, the setting changed from _Allow from websites I visit_ to _Allow from current website only_.
+
+There doesn't seem to be a setting around this behavior in IE.
 
 ## Example
 
@@ -38,7 +40,7 @@ It turns out that Safari will _not_ send cookies to _sso.com_ in the 2nd request
 
 1. If your redirecting code makes a full round-trip, another option is to do all of your redirecting in a separate window. Use Javascript to open a window, and then monitor its url. Once the url is back to the location you're expecting, close the window and reload the iframe page.
 
-The library is here:
+    The library is here:
 
         // A wrapper around having an external link pop up in its own window, and then automatically monitoring it
         // and closing it when it returns to the same domain as the current page.
@@ -124,7 +126,7 @@ The library is here:
           }
         };
 
-And it's used via this code in the page:
+    And it's used via this code in the page:
 
         jQuery(function() {
           var button = jQuery('#login_button'),
